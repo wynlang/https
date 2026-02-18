@@ -1,0 +1,44 @@
+// https — HTTPS/TLS server and client for Wyn
+// Wraps mbedTLS for TLS support. Requires: brew install mbedtls / apt install libmbedtls-dev
+//
+// HTTPS Server:
+//   var server = Https.listen(443, "cert.pem", "key.pem")
+//   while true {
+//       var req = Https.accept(server)
+//       Https.respond_json(req, 200, "{\"status\": \"secure\"}")
+//   }
+//
+// HTTPS Client:
+//   var resp = Https.get("https://api.example.com/data")
+//   var resp = Https.post("https://api.example.com/data", body)
+//
+// Note: For production, consider using a reverse proxy (nginx/caddy)
+// for TLS termination and running your Wyn app on HTTP behind it.
+
+fn Https_listen(port: int, cert_path: string, key_path: string) -> int {
+    return https_native_listen(port, cert_path, key_path)
+}
+
+fn Https_accept(server: int) -> string {
+    return https_native_accept(server)
+}
+
+fn Https_respond(fd: int, status: int, body: string) {
+    https_native_respond(fd, status, body)
+}
+
+fn Https_respond_json(fd: int, status: int, json: string) {
+    https_native_respond_json(fd, status, json)
+}
+
+fn Https_get(url: string) -> string {
+    return https_native_get(url)
+}
+
+fn Https_post(url: string, body: string) -> string {
+    return https_native_post(url, body)
+}
+
+fn Https_close(server: int) {
+    https_native_close(server)
+}

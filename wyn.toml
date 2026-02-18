@@ -1,0 +1,7 @@
+[project]
+name = "https"
+version = "0.1.0"
+description = "HTTPS/TLS server and client for Wyn (wraps mbedTLS)"
+
+[build]
+requires = ["mbedtls"]  # brew install mbedtls / apt install libmbedtls-dev

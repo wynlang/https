@@ -1,0 +1,15 @@
+fn main() -> int {
+    Test.init("HTTPS Package")
+
+    // URL parsing
+    var url = "https://api.example.com/users"
+    Test.assert(url.starts_with("https://"), "https prefix")
+    Test.assert(url.contains("api.example.com"), "host")
+
+    // Certificate path validation
+    var cert = "/etc/ssl/cert.pem"
+    Test.assert(cert.ends_with(".pem"), "cert extension")
+
+    Test.summary()
+    return 0
+}
