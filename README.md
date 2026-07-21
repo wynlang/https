@@ -1,4 +1,4 @@
-# https — Official Wyn Package
+# https - Official Wyn Package
 
 HTTPS/TLS server and client for Wyn. Wraps mbedTLS.
 

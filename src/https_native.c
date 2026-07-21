@@ -1,4 +1,4 @@
-// https_native.c — C glue between Wyn and mbedTLS
+// https_native.c - C glue between Wyn and mbedTLS
 // Compile: cc -c https_native.c -I/opt/homebrew/include -o https_native.o
 // Link: -lmbedtls -lmbedcrypto -lmbedx509
 
@@ -92,14 +92,14 @@ const char* https_native_accept(long long id) {
     if (!body) body = "";
     else body += 4;
     
-    // Store SSL context for response (simplified — use fd as key)
+    // Store SSL context for response (simplified - use fd as key)
     static char result[8192];
     snprintf(result, sizeof(result), "%s|%s|%s|%d", method, path, body, (int)client_fd.fd);
     return result;
 }
 
 void https_native_respond(long long fd, int status, const char* body) {
-    // Simplified — in production, would use stored SSL context
+    // Simplified - in production, would use stored SSL context
     (void)fd; (void)status; (void)body;
 }
 

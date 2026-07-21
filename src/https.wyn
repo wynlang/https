@@ -1,4 +1,4 @@
-// https — HTTPS/TLS server and client for Wyn
+// https - HTTPS/TLS server and client for Wyn
 // Wraps mbedTLS for TLS support. Requires: brew install mbedtls / apt install libmbedtls-dev
 //
 // HTTPS Server:
